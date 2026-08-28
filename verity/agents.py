@@ -227,7 +227,7 @@ Describe the business trajectory from these facts. Return JSON:
         packet = state.get("fact_packet", {})
         table = render_fact_packet(packet) if grounded else "(no fact table supplied)"
         items = ", ".join(REQUIRED_ITEMS)
-        prompt = f"""Company: {state['ticker']}
+        base_prompt = f"""Company: {state['ticker']}
 
 FACT TABLE:
 {table}
@@ -243,15 +243,39 @@ Return JSON of exactly this shape:
   "operating_income": {{"value": <number>, "row_id": <int>, "note": ""}},
   ...one key per required item...
 }}"""
-        claimed = llm.complete_json(MODELER_SYS if grounded else
-                                    "Select DCF inputs. Return JSON only.", prompt)
-        if not isinstance(claimed, dict):
-            claimed = {}
 
-        checked = validate_grounding(store, claimed) if grounded else [
-            GroundedInput(k, float(v.get("value") or "nan"), None, False, "ungrounded run")
-            for k, v in claimed.items() if isinstance(v, dict)
-        ]
+        prompt = base_prompt
+        claimed: dict = {}
+        checked: list[GroundedInput] = []
+        max_attempts = 3
+        for attempt in range(max_attempts):
+            raw = llm.complete_json(MODELER_SYS if grounded else
+                                    "Select DCF inputs. Return JSON only.", prompt)
+            claimed = raw if isinstance(raw, dict) else {}
+
+            checked = validate_grounding(store, claimed) if grounded else [
+                GroundedInput(k, float(v.get("value") or "nan"), None, False, "ungrounded run")
+                for k, v in claimed.items() if isinstance(v, dict)
+            ]
+            errors = [f"{g.name}: {g.reason}" for g in checked if not g.verified]
+            if not errors or not grounded:
+                break
+
+            # At least one field didn't match its cited row. Retry does NOT
+            # relax verification -- it only gives the model a chance to
+            # re-copy the specific fields it got wrong, with the exact
+            # mismatch shown. If it's still wrong after max_attempts, the run
+            # aborts exactly as before -- refusal, not fabrication.
+            error_detail = "\n".join(errors)
+            prompt = f"""{base_prompt}
+
+Your previous answer had these problems:
+{error_detail}
+
+Look at the FACT TABLE again carefully and re-copy the EXACT value and row_id
+for the item(s) listed above. Return the complete JSON again, all items
+included, fixing only the ones listed as wrong."""
+
         errors = [f"{g.name}: {g.reason}" for g in checked if not g.verified]
         return {"claimed_inputs": claimed, "grounded_inputs": checked,
                 "grounding_errors": errors}
