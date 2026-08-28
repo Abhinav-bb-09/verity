@@ -1,5 +1,7 @@
 # Verity
 
+**Live demo:** https://huggingface.co/spaces/AbhinavSharma09/Verity
+
 Agentic equity research over SEC filings, built so that **every number in
 every memo resolves to a specific XBRL fact in a specific filing — or the
 system refuses to write the memo.**
