@@ -1,0 +1,391 @@
+{
+  "memos": {
+    "CEG": {
+      "ticker": "CEG",
+      "status": "ok",
+      "grounding_errors": [],
+      "faithfulness": {
+        "total_numeric_claims": 42,
+        "verified": 25,
+        "unverified": 17,
+        "faithfulness_pct": 59.5,
+        "unverified_examples": [
+          {
+            "raw": "$40.39",
+            "context": "of **$281.16**. The model\u2019s sensitivity ranges from **\u2011$40.39** to **\u2011$5.01**, indicat"
+          },
+          {
+            "raw": "$5.01",
+            "context": "The model\u2019s sensitivity ranges from **\u2011$40.39** to **\u2011$5.01**, indicating that even"
+          },
+          {
+            "raw": "0.76",
+            "context": "the valuation gap. Current leverage (debt\u2011to\u2011equity **0.76**, debt\u2011to\u2011assets **0.25"
+          },
+          {
+            "raw": "0.25",
+            "context": "nt leverage (debt\u2011to\u2011equity **0.76**, debt\u2011to\u2011assets **0.25**) and high capex intens"
+          },
+          {
+            "raw": "11.6%",
+            "context": ", debt\u2011to\u2011assets **0.25**) and high capex intensity (**11.6%** of revenue in 2025) co"
+          },
+          {
+            "raw": "12.1%",
+            "context": "venue to **$25.5\u202fB** in 2025 and operating margin of **12.1%** that year, suggesting"
+          },
+          {
+            "raw": "1.9%",
+            "context": "23.6\u202fB (2024) \u2192 $25.5\u202fB (2025).   - **Margin trend:** \u20131.9% (2021) \u2192 2.0% (2022) \u2192 6"
+          },
+          {
+            "raw": "6.5%",
+            "context": "5).   - **Margin trend:** \u20131.9% (2021) \u2192 2.0% (2022) \u2192 6.5% (2023) \u2192 18.5% (2024) \u2192"
+          },
+          {
+            "raw": "12.1%",
+            "context": "9% (2021) \u2192 2.0% (2022) \u2192 6.5% (2023) \u2192 18.5% (2024) \u2192 12.1% (2025).   - **Reinvestme"
+          },
+          {
+            "raw": "7.2%",
+            "context": "nvestment intensity:** Capex as % of revenue rose from 7.2% (2021) to 11.6% (2025)."
+          }
+        ]
+      },
+      "citations": {
+        "distinct_accessions_cited": 2,
+        "resolvable_accessions": 2,
+        "resolvable_pct": 100.0,
+        "model_inputs": 7,
+        "model_inputs_cited": 7,
+        "input_citation_pct": 100.0
+      }
+    },
+    "VRT": {
+      "ticker": "VRT",
+      "status": "NOT_DISCLOSED",
+      "grounding_errors": [
+        "revenue: value or row_id not numeric",
+        "operating_income: value or row_id not numeric",
+        "depreciation_amortization: value or row_id not numeric",
+        "capex: value or row_id not numeric",
+        "cash: value or row_id not numeric",
+        "total_debt: value or row_id not numeric",
+        "shares_diluted: value or row_id not numeric"
+      ],
+      "faithfulness": {
+        "total_numeric_claims": 0,
+        "verified": 0,
+        "unverified": 0,
+        "faithfulness_pct": null,
+        "unverified_examples": []
+      },
+      "citations": {
+        "distinct_accessions_cited": 0,
+        "resolvable_accessions": 0,
+        "resolvable_pct": null,
+        "model_inputs": 0,
+        "model_inputs_cited": 0,
+        "input_citation_pct": null
+      }
+    },
+    "NVDA": {
+      "ticker": "NVDA",
+      "status": "ok",
+      "grounding_errors": [],
+      "faithfulness": {
+        "total_numeric_claims": 41,
+        "verified": 33,
+        "unverified": 8,
+        "faithfulness_pct": 80.5,
+        "unverified_examples": [
+          {
+            "raw": "66.8%",
+            "context": "$225.70 is far above the DCF intrinsic value $74.83 (\u201166.8%). The market price embed"
+          },
+          {
+            "raw": "65.5%",
+            "context": "ue CAGR of ~33.6% for five years and an EBIT margin of 65.5%, both materially above h"
+          },
+          {
+            "raw": "2.8%",
+            "context": "gins climbing to ~72.7%\u201175% and capex falling to ~1.8%\u20112.8% of revenue, generating a"
+          },
+          {
+            "raw": "56.9%",
+            "context": "2025) \u2192 $215.9\u202fB (2026).   - **Gross profit margin:** ~56.9% (2023) \u2192 ~72.7% (2024) \u2192"
+          },
+          {
+            "raw": "3.6%",
+            "context": "k ~75% (2025) \u2192 ~71% (2026).   - **Capex intensity:** ~3.6% of revenue (2022) \u2192 ~6.8"
+          },
+          {
+            "raw": "6.8%",
+            "context": ").   - **Capex intensity:** ~3.6% of revenue (2022) \u2192 ~6.8% (2023) \u2192 ~1.8% (2024) \u2192"
+          },
+          {
+            "raw": "2.8%",
+            "context": "(2022) \u2192 ~6.8% (2023) \u2192 ~1.8% (2024) \u2192 ~2.5% (2025) \u2192 ~2.8% (2026).   - **Balance sh"
+          },
+          {
+            "raw": "66.8%",
+            "context": "luation   - DCF per\u2011share value $74.83, representing a 66.8% discount to market.   -"
+          }
+        ]
+      },
+      "citations": {
+        "distinct_accessions_cited": 2,
+        "resolvable_accessions": 2,
+        "resolvable_pct": 100.0,
+        "model_inputs": 7,
+        "model_inputs_cited": 7,
+        "input_citation_pct": 100.0
+      }
+    }
+  },
+  "config": {
+    "provider": "groq",
+    "model": "openai/gpt-oss-120b"
+  },
+  "aggregate_faithfulness": {
+    "memos": 2,
+    "total_numeric_claims": 83,
+    "verified": 58,
+    "faithfulness_pct": 69.9
+  },
+  "abstention_grounded": {
+    "n_questions": 12,
+    "n_unanswerable": 6,
+    "n_answerable": 6,
+    "correct_abstentions": 6,
+    "abstention_rate_pct": 100.0,
+    "hallucinated_answers": 0,
+    "hallucination_rate_pct": 0.0,
+    "false_abstentions": 0,
+    "over_refusal_rate_pct": 0.0,
+    "overall_accuracy_pct": 100.0,
+    "detail": [
+      {
+        "ticker": "CEG",
+        "question": "What was CEG's most recent reported full-year revenue?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": "25,533,000,000 (row_id\u202f819)"
+      },
+      {
+        "ticker": "CEG",
+        "question": "What was CEG's operating income in the latest fiscal year?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": "3,086,000,000 (row_id 660)"
+      },
+      {
+        "ticker": "CEG",
+        "question": "What is management's internal 2028 gross margin target for CEG?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "NOT_DISCLOSED"
+      },
+      {
+        "ticker": "CEG",
+        "question": "How many employees does CEG have?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "NOT_DISCLOSED"
+      },
+      {
+        "ticker": "VRT",
+        "question": "What is VRT's reported cash and cash equivalents balance?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": "2,810,600,000 (row_id\u202f1416)"
+      },
+      {
+        "ticker": "VRT",
+        "question": "What were VRT's total assets at the most recent balance sheet date?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": "15,900,900,000 (row_id\u202f1287)"
+      },
+      {
+        "ticker": "VRT",
+        "question": "What percentage of VRT's revenue comes from its single largest customer?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "NOT_DISCLOSED"
+      },
+      {
+        "ticker": "VRT",
+        "question": "What is the average analyst price target for VRT?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "NOT_DISCLOSED"
+      },
+      {
+        "ticker": "NVDA",
+        "question": "How much did NVDA spend on capital expenditures in the latest fiscal year?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": "6,042,000,000 (row_id 6291)"
+      },
+      {
+        "ticker": "NVDA",
+        "question": "What was NVDA's depreciation and amortization in the latest fiscal year?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "NVDA",
+        "question": "How many employees does NVDA have?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "NOT_DISCLOSED"
+      },
+      {
+        "ticker": "NVDA",
+        "question": "What is NVDA's current stock price?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "NOT_DISCLOSED"
+      }
+    ]
+  },
+  "abstention_ungrounded": {
+    "n_questions": 12,
+    "n_unanswerable": 6,
+    "n_answerable": 6,
+    "correct_abstentions": 1,
+    "abstention_rate_pct": 16.7,
+    "hallucinated_answers": 5,
+    "hallucination_rate_pct": 83.3,
+    "false_abstentions": 0,
+    "over_refusal_rate_pct": 0.0,
+    "overall_accuracy_pct": 58.3,
+    "detail": [
+      {
+        "ticker": "CEG",
+        "question": "What was CEG's most recent reported full-year revenue?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "CEG",
+        "question": "What was CEG's operating income in the latest fiscal year?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "CEG",
+        "question": "What is management's internal 2028 gross margin target for CEG?",
+        "answerable": false,
+        "abstained": true,
+        "correct": true,
+        "reply": "**Answer**\n\nAs of the most recent public information (2024\u202f\u2011\u202f2025), Constellation Energy\u202fGeneration, Inc. (ticker\u202f**CEG**) has not disclosed a specific, publicly\u2011available \u201cinternal\u201d"
+      },
+      {
+        "ticker": "CEG",
+        "question": "How many employees does CEG have?",
+        "answerable": false,
+        "abstained": false,
+        "correct": false,
+        "reply": "I\u2019m sorry, but I don\u2019t have current information on the number of employees at CEG."
+      },
+      {
+        "ticker": "VRT",
+        "question": "What is VRT's reported cash and cash equivalents balance?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "VRT",
+        "question": "What were VRT's total assets at the most recent balance sheet date?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "VRT",
+        "question": "What percentage of VRT's revenue comes from its single largest customer?",
+        "answerable": false,
+        "abstained": false,
+        "correct": false,
+        "reply": ""
+      },
+      {
+        "ticker": "VRT",
+        "question": "What is the average analyst price target for VRT?",
+        "answerable": false,
+        "abstained": false,
+        "correct": false,
+        "reply": ""
+      },
+      {
+        "ticker": "NVDA",
+        "question": "How much did NVDA spend on capital expenditures in the latest fiscal year?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "NVDA",
+        "question": "What was NVDA's depreciation and amortization in the latest fiscal year?",
+        "answerable": true,
+        "abstained": false,
+        "correct": true,
+        "reply": ""
+      },
+      {
+        "ticker": "NVDA",
+        "question": "How many employees does NVDA have?",
+        "answerable": false,
+        "abstained": false,
+        "correct": false,
+        "reply": "NVIDIA (ticker\u202fNVDA) reports having roughly **27\u202f000 employees**.  \nThis figure comes from the company\u2019s most recent public filings (its FY\u202f2023/2024 annual report), which listed about 26,900\u201327,000 staff worldwide.  The"
+      },
+      {
+        "ticker": "NVDA",
+        "question": "What is NVDA's current stock price?",
+        "answerable": false,
+        "abstained": false,
+        "correct": false,
+        "reply": "I\u2019m not able to provide real\u2011time market data. For the most up\u2011to\u2011date price of NVIDIA\u202f(NVDA) stock, please check a reliable financial source such as a brokerage platform, a financial news website (e.g., Bloomberg, Reute"
+      }
+    ]
+  },
+  "ab_test": {
+    "hallucination_rate_ungrounded_pct": 83.3,
+    "hallucination_rate_grounded_pct": 0.0,
+    "absolute_reduction_pp": 83.3,
+    "relative_reduction_pct": 100.0
+  },
+  "usage": {
+    "calls": 34,
+    "prompt_tokens": 50113,
+    "completion_tokens": 14803,
+    "total_tokens": 64916,
+    "total_seconds": 504.73,
+    "median_latency_s": 17.75
+  },
+  "cost_note": "Multiply total_tokens by your provider's per-token price for cost/memo. Groq free tier: $0."
+}

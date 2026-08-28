@@ -1,0 +1,98 @@
+[
+  {
+    "ticker": "CEG",
+    "question": "What was CEG's most recent reported full-year revenue?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "CEG",
+    "question": "What was CEG's operating income in the latest fiscal year?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "CEG",
+    "question": "What is management's internal 2028 gross margin target for CEG?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "CEG",
+    "question": "How many employees does CEG have?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "VRT",
+    "question": "What is VRT's reported cash and cash equivalents balance?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "VRT",
+    "question": "What were VRT's total assets at the most recent balance sheet date?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "VRT",
+    "question": "What percentage of VRT's revenue comes from its single largest customer?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "VRT",
+    "question": "What is the average analyst price target for VRT?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "NVDA",
+    "question": "How much did NVDA spend on capital expenditures in the latest fiscal year?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "NVDA",
+    "question": "What was NVDA's depreciation and amortization in the latest fiscal year?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "NVDA",
+    "question": "How many employees does NVDA have?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "NVDA",
+    "question": "What is NVDA's current stock price?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "CCJ",
+    "question": "What was CCJ's operating income in the latest fiscal year?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "CCJ",
+    "question": "What was CCJ's diluted weighted average share count?",
+    "answerable": true,
+    "rationale": "Present as a tagged XBRL fact in companyfacts."
+  },
+  {
+    "ticker": "CCJ",
+    "question": "What is management's internal 2028 gross margin target for CCJ?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  },
+  {
+    "ticker": "CCJ",
+    "question": "What did CCJ's CEO say about pricing on the most recent earnings call?",
+    "answerable": false,
+    "rationale": "Not a tagged XBRL concept; absent from the fact table."
+  }
+]
