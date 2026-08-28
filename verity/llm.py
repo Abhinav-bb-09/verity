@@ -20,7 +20,7 @@ PROVIDERS = {
     "groq": {
         "base_url": "https://api.groq.com/openai/v1",
         "key_env": "GROQ_API_KEY",
-        "default_model": "openai/gpt-oss-120b",
+        "default_model": "llama-3.3-70b-versatile",
     },
     "openai": {
         "base_url": "https://api.openai.com/v1",
@@ -73,6 +73,16 @@ class LLM:
         cfg = PROVIDERS[provider]
         key = os.getenv(cfg["key_env"])
         if not key:
+            # Streamlit Cloud's docs say root-level secrets are exposed as
+            # env vars automatically, but community reports of this not
+            # always working are common enough to be worth a direct
+            # fallback rather than trusting it blindly.
+            try:
+                import streamlit as st
+                key = st.secrets.get(cfg["key_env"])
+            except Exception:
+                pass
+        if not key:
             raise RuntimeError(
                 f"Set {cfg['key_env']} in your environment to use provider {provider!r}."
             )
@@ -88,7 +98,7 @@ class LLM:
         self.usage = Usage()
 
     def complete(self, system: str, user: str, json_mode: bool = False,
-                 max_tokens: int = 2000) -> str:
+                 max_tokens: int = 2000, _retries: int = 3) -> str:
         kwargs: dict[str, Any] = {
             "model": self.model,
             "temperature": self.temperature,
@@ -101,18 +111,32 @@ class LLM:
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
 
-        t0 = time.monotonic()
-        resp = self.client.chat.completions.create(**kwargs)
-        dt = time.monotonic() - t0
+        for attempt in range(_retries + 1):
+            t0 = time.monotonic()
+            try:
+                resp = self.client.chat.completions.create(**kwargs)
+            except Exception as exc:  # noqa: BLE001
+                # Rate limits (429) are the one error worth waiting out rather
+                # than retrying instantly -- an instant retry just hits the
+                # same per-minute budget again. Groq's error message includes
+                # a suggested wait; we use a fixed escalating backoff instead
+                # of parsing it, since the exact error shape isn't guaranteed
+                # stable across providers.
+                is_rate_limit = "429" in str(exc) or "rate_limit" in str(exc).lower()
+                if is_rate_limit and attempt < _retries:
+                    time.sleep(2 ** (attempt + 1))  # 2s, 4s, 8s
+                    continue
+                raise
+            dt = time.monotonic() - t0
 
-        self.usage.calls += 1
-        self.usage.seconds += dt
-        self.usage.latencies.append(dt)
-        if resp.usage:
-            self.usage.prompt_tokens += resp.usage.prompt_tokens or 0
-            self.usage.completion_tokens += resp.usage.completion_tokens or 0
+            self.usage.calls += 1
+            self.usage.seconds += dt
+            self.usage.latencies.append(dt)
+            if resp.usage:
+                self.usage.prompt_tokens += resp.usage.prompt_tokens or 0
+                self.usage.completion_tokens += resp.usage.completion_tokens or 0
 
-        return resp.choices[0].message.content or ""
+            return resp.choices[0].message.content or ""
 
     def complete_json(self, system: str, user: str, max_tokens: int = 2000,
                       retries: int = 3) -> Any:
